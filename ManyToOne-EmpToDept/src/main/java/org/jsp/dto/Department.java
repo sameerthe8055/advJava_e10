@@ -39,6 +39,17 @@ public class Department {
 	public void setEmployees(List<Employee> employees) {
 		this.employees = employees;
 	}
+
+	@Override
+	public String toString() {
+		StringBuilder sb = new StringBuilder("Department [id=" + id + ", name=" + name + "List<Employee>[");
+		for(Employee emp: employees) {
+			sb.append("\n\tEmployee[id=" + emp.getId()+ ", name="+emp.getName()+"]");
+;		}
+		sb.append("\n]");
+		
+		return sb.toString();
+	}
 	
 	
 

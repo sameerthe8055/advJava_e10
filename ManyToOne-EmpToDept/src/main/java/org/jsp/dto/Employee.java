@@ -33,6 +33,12 @@ public class Employee {
 	public void setDepartment(Department department) {
 		this.department = department;
 	}
+	@Override
+	public String toString() {
+		return "Employee [id=" + id + ", name=" + name + ",Department[DeptId="+ department.getId()+", DeptName="+ department.getName()+"] ]";
+	}
+	
+	
 	
 	
 	

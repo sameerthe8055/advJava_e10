@@ -2,6 +2,8 @@ package org.jsp.dao;
 
 
 
+import java.security.InvalidParameterException;
+
 import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
 import javax.persistence.EntityTransaction;
@@ -10,6 +12,7 @@ import javax.persistence.Persistence;
 import org.jsp.dto.Department;
 import org.jsp.dto.Employee;
 import org.jsp.exception.DepartmentAlreadyException;
+import org.jsp.exception.DepartmentNotExistException;
 import org.jsp.exception.DepartmentNotExists;
 import org.jsp.exception.EmployeeAlreadyExistsException;
 import org.jsp.exception.EmployeeNotExistsException;
@@ -63,23 +66,50 @@ public class EmpDeptDao {
 	public void removeEmployee(int empId) {
 		Employee dbEmp =   entityManager.find(Employee.class,empId);
 		if(dbEmp != null) {
-			Department mngdDepartment = dbEmp.getDepartment();
-			Employee mngdEmployee = null;
-			for(Employee emp: mngdDepartment.getEmployees()) {
-				if(emp.getId() == empId) {
-					mngdEmployee = emp;
-					break;
-				}
-			}
-			// remove employee from department
-			mngdDepartment.getEmployees().remove(mngdEmployee);
-			// remove department from emp
-			mngdEmployee.setDepartment(null);
+			Department dbDept =  dbEmp.getDepartment();
 			entityTransaction.begin();
-			entityManager.remove(mngdEmployee);
-			entityManager.merge(mngdDepartment);
+			dbDept.getEmployees().remove(dbEmp);
+			dbEmp.setDepartment(null);
+			entityManager.remove(dbEmp);
 			entityTransaction.commit();
 		}else
 			throw new EmployeeNotExistsException();
 	}
+	
+	public Employee findEmployee(int eid) {
+		return entityManager.find(Employee.class, eid);
+		
+	}
+	public Department findDepartment(int did) {
+		return entityManager.find(Department.class, did);
+		
+	}
+	
+	public void updateEmployee(int eid, String name) {
+		if(name == null || name.isEmpty()) 
+			throw new InvalidParameterException();
+		
+		Employee dbEmp = entityManager.find(Employee.class, eid);
+		
+		if(dbEmp == null) throw new EmployeeNotExistsException();
+		entityTransaction.begin();
+		dbEmp.setName(name);
+		entityManager.merge(dbEmp);
+		entityTransaction.commit();
+		
+	}
+	
+	public void updateDepartment(int did, String name) {
+		if(name == null || name.isEmpty()) 
+			throw new InvalidParameterException();
+		Department dbDepartment = entityManager.find(Department.class, did);
+		if(dbDepartment == null) 
+			throw new DepartmentNotExistException();
+		entityTransaction.begin();
+		dbDepartment.setName(name);
+		entityManager.merge(dbDepartment);
+		entityTransaction.commit();
+	}
+	
+//	public void 
 }

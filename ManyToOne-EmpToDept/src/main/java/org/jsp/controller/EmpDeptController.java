@@ -11,7 +11,16 @@ public class EmpDeptController {
 	public static void main(String[] args) {
 		EmpDeptDao dao = new EmpDeptDao();
 		
-		dao.removeEmployee(8);
+		
+		dao.updateDepartment(101, "Dev");
+		
+		
+//		dao.updateEmployee(7, "");
+//		dao.updateEmployee(7, "Sheru Bhai");
+		
+//		System.out.println(  dao.findEmployee(1));
+		
+//		dao.removeEmployee(8);
 		
 //		Employee emp1 = new Employee();
 //		emp1.setId(8);
