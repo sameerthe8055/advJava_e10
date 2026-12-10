@@ -1,3 +1,4 @@
+
 # =========================
 # Java / JVM
 # =========================
@@ -5,6 +6,7 @@
 *.log
 *.ctxt
 hs_err_pid*
+replay_pid*
 
 # =========================
 # Build output
@@ -13,6 +15,8 @@ target/
 build/
 out/
 bin/
+dist/
+nbbuild/
 
 # =========================
 # Maven
@@ -29,7 +33,6 @@ dependency-reduced-pom.xml
 # =========================
 .gradle/
 gradle-app.setting
-!gradle-wrapper.jar
 .gradletasknamecache
 
 # =========================
@@ -41,8 +44,6 @@ gradle-app.setting
 .factorypath
 .springBeans
 .sts4-cache/
-
-# Eclipse workspace
 .metadata/
 
 # =========================
@@ -52,7 +53,6 @@ gradle-app.setting
 *.iml
 *.iws
 *.ipr
-out/
 
 # =========================
 # VS Code
@@ -62,12 +62,20 @@ out/
 # =========================
 # NetBeans
 # =========================
-/nbproject/private/
-/nbbuild/
-/dist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
+nbproject/private/
+.nb-gradle/
+
+# =========================
+# Protect source directories
+# =========================
+!**/src/
+!**/src/**/
+
+# =========================
+# Protect important XML files
+# =========================
+!**/pom.xml
+!**/src/**/*.xml
 
 # =========================
 # OS generated files
@@ -87,23 +95,32 @@ Desktop.ini
 *.bak
 
 # =========================
-# Environment / secrets
-# =========================
-.env
-.env.*
-!.env.example
-
-# =========================
 # Database / local files
 # =========================
 *.db
 *.sqlite
 *.sqlite3
-*.jar
 
 # =========================
-# Application logs
+# Java archives
+# =========================
+*.jar
+*.war
+*.ear
+
+# Preserve Maven and Gradle wrappers
+!**/gradle-wrapper.jar
+!**/maven-wrapper.jar
+
+# =========================
+# Application logs and media
 # =========================
 logs/
-*.log
 *.mp4
+
+# =========================
+# Environment / secrets
+# =========================
+.env
+.env.*
+!.env.example
